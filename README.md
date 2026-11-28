@@ -4,6 +4,10 @@
 
 [![Build](https://github.com/andrewmacheret/i5-android/actions/workflows/build.yml/badge.svg)](https://github.com/andrewmacheret/i5-android/actions/workflows/build.yml) [![Canary](https://github.com/andrewmacheret/i5-android/actions/workflows/canary.yml/badge.svg)](https://github.com/andrewmacheret/i5-android/actions/workflows/canary.yml) [![License](https://img.shields.io/badge/license-MIT-lightgray.svg)](https://github.com/andrewmacheret/i5-android/blob/main/LICENSE.md)
 
+**[Install](#install):** [Download the APK](#download-the-apk) · [Build it yourself](#build-it-yourself)
+
+**See also:** [Mac menu bar app](https://github.com/andrewmacheret/i5-macos-menubar) · [Web page](https://github.com/andrewmacheret/i5-client) · [Server](https://github.com/andrewmacheret/i5-server-lambdas)
+
 A home screen widget that shows which way Seattle's I-5 express lanes are running right now, and whether they're open at all. Tap it for the details.
 
 <img src="docs/home.png" width="300" alt="An Android home screen with the I-5 Express widget showing Northbound, closes at 11:00 PM, with a timeline for today">
