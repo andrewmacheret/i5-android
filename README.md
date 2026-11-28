@@ -2,7 +2,7 @@
 
 # I-5 Express for Android
 
-[![Build](https://github.com/andrewmacheret/i5-android/actions/workflows/build.yml/badge.svg)](https://github.com/andrewmacheret/i5-android/actions/workflows/build.yml) [![Canary](https://github.com/andrewmacheret/i5-android/actions/workflows/canary.yml/badge.svg)](https://github.com/andrewmacheret/i5-android/actions/workflows/canary.yml) [![License](https://img.shields.io/badge/license-MIT-lightgray.svg)](https://github.com/andrewmacheret/i5-android/blob/main/LICENSE)
+[![Build](https://github.com/andrewmacheret/i5-android/actions/workflows/build.yml/badge.svg)](https://github.com/andrewmacheret/i5-android/actions/workflows/build.yml) [![Canary](https://github.com/andrewmacheret/i5-android/actions/workflows/canary.yml/badge.svg)](https://github.com/andrewmacheret/i5-android/actions/workflows/canary.yml) [![License](https://img.shields.io/badge/license-MIT-lightgray.svg)](https://github.com/andrewmacheret/i5-android/blob/main/LICENSE.md)
 
 A home screen widget that shows which way Seattle's I-5 express lanes are running right now, and whether they're open at all. Tap it for the details.
 
@@ -294,4 +294,4 @@ This is a personal project. Schedule data comes from the Washington State Depart
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE.md)
