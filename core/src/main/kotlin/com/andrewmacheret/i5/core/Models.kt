@@ -107,6 +107,17 @@ data class Notice(
     val source: String,
 )
 
+/** An unplanned WSDOT alert, like a collision, listed only while WSDOT has it up */
+data class Incident(
+    /** WSDOT's category, like "Collision" */
+    val title: String,
+    /** WSDOT's words, without the "Update 8:39 AM :" at the start */
+    val detail: String,
+    /** When WSDOT says it started */
+    val start: Instant?,
+    val link: String?,
+)
+
 /** A page version or alert the server has read */
 data class DocumentInfo(
     val kind: String,
@@ -134,6 +145,8 @@ data class Published(
     val notices: List<Notice>,
     val page: DocumentInfo?,
     val alerts: List<DocumentInfo>,
+    /** Empty from older servers */
+    val incidents: List<Incident> = emptyList(),
 )
 
 /** Minutes for one trip. Null when WSDOT measured nothing. */

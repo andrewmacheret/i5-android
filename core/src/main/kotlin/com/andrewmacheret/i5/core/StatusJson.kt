@@ -49,8 +49,16 @@ object StatusJson {
             notices = m.objects("notices").mapNotNull(::notice),
             page = m.obj("page")?.let(::document),
             alerts = m.objects("alerts").map(::document),
+            incidents = m.objects("incidents").map(::incident),
         )
     }
+
+    private fun incident(m: Map<*, *>) = Incident(
+        title = m.str("title") ?: "Incident",
+        detail = m.str("detail") ?: "",
+        start = m.instant("start"),
+        link = m.str("link"),
+    )
 
     private fun window(m: Map<*, *>): LaneWindow? {
         val start = m.int("start") ?: return null

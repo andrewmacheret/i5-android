@@ -85,6 +85,35 @@ class PageTest {
         assertContains(text, "Tomorrow: Southbound 5 AM to 11 AM, Northbound 11:15 AM to 9 PM")
     }
 
+    @Test fun showsAnIncidentFirstWithWhenItWasReported() {
+        val f = fixture("confident")
+        val link = "https://wsdot.com/Travel/Real-time/Map/?featureid=728094&featuretype=alert"
+        val incident = Incident("Collision", "A collision is blocking the left lane.", f.at.minus(Duration.ofMinutes(20)), link)
+        val status = f.status.copy(published = f.status.published!!.copy(incidents = listOf(incident)))
+        val items = Page.notices(f.snap(status = status))
+        val first = items.first()
+        assertEquals("Collision", first.notice.title)
+        assertEquals("A collision is blocking the left lane. Reported 2:40 PM.", first.text)
+        assertEquals(Page.Tone.WARN, first.tone)
+        assertEquals(link, first.notice.link)
+        assertTrue(items.any { it.notice.title == "Reduced to two lanes at night" })
+    }
+
+    @Test fun decodesIncidents() {
+        val json = """{"horizon":{"start":0,"end":1},"incidents":[{"title":"Collision","detail":"Left lane blocked.","start":1796056680000,"link":null}]}"""
+        val p = StatusJson.decode("""{"published":$json}""").published!!
+        assertEquals(listOf(Incident("Collision", "Left lane blocked.", java.time.Instant.ofEpochMilli(1796056680000), null)), p.incidents)
+    }
+
+    @Test fun listsEachAlertOnceUnderSources() {
+        val f = fixture("confident")
+        val p = f.status.published!!
+        val link = p.alerts.first().link!!
+        val notices = p.notices.map { if (it.source == "page") it.copy(link = link) else it }
+        val urls = Page.sources(f.snap(status = f.status.copy(published = p.copy(notices = notices)))).map { it.url }
+        assertEquals(1, urls.count { it == link })
+    }
+
     @Test fun comparesTheExpressLanesWithTheRegularLanes() {
         val text = page("confident")
         assertContains(text, "Travel times Express lanes Regular lanes")

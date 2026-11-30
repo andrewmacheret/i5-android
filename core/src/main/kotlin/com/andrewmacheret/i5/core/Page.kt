@@ -62,11 +62,16 @@ object Page {
 
     data class NoticeItem(val notice: Notice, val text: String, val tone: Tone)
 
-    /** Notices in effect now or starting later today */
+    /** Incidents like collisions, then notices in effect now or starting later today */
     fun notices(s: Snapshot): List<NoticeItem> {
-        val notices = s.status.published?.notices ?: return emptyList()
+        val p = s.status.published ?: return emptyList()
         val endOfToday = Seattle.startOfDay(s.today.plusDays(1))
-        return notices.mapNotNull { n ->
+        val incidents = p.incidents.map { i ->
+            val notice = Notice(i.title, i.detail, i.link, "other", listOf(NoticeSpan(i.start, null)), "exact", "unknown", "alert")
+            val reported = i.start?.let { " Reported ${Format.whenText(it, s.now)}." } ?: ""
+            NoticeItem(notice, i.detail + reported, Tone.WARN)
+        }
+        return incidents + p.notices.mapNotNull { n ->
             val span = n.spans.firstOrNull { it.start != null && it.start < endOfToday && (it.end == null || it.end > s.now) }
                 ?: return@mapNotNull null
             val start = span.start!!
@@ -190,9 +195,10 @@ object Page {
 
     fun sources(s: Snapshot): List<SourceItem> {
         val p = s.status.published
-        val seen = mutableSetOf(Sources.EXPRESS_LANES)
-        val links = (p?.notices ?: emptyList()).filter { it.source == "page" }.mapNotNull { it.link }.filter { seen.add(it) }
         val alerts = (p?.alerts ?: emptyList()).mapNotNull { it.link }
+        // A page notice can carry an alert's link, and the alert is listed below
+        val seen = mutableSetOf(Sources.EXPRESS_LANES).apply { addAll(alerts) }
+        val links = (p?.notices ?: emptyList()).filter { it.source == "page" }.mapNotNull { it.link }.filter { seen.add(it) }
         return buildList {
             add(SourceItem("WSDOT express lanes schedule", "Where this data comes from", Sources.EXPRESS_LANES))
             for (l in links) add(SourceItem("Linked from WSDOT's page", runCatching { URI(l).host }.getOrNull() ?: l, l))
