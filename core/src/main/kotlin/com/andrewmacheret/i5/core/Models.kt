@@ -216,4 +216,7 @@ object Sources {
     /** WSDOT Traffic on Bluesky, for King and Snohomish counties. Readable without signing in. */
     const val WSDOT_TRAFFIC = "https://bsky.app/profile/traffic.wsdot.wa.gov"
     const val PRIVACY = "https://github.com/andrewmacheret/i5-android/blob/main/PRIVACY.md"
+
+    /** What the server read from WSDOT each time it changed, linked from "Checked WSDOT at…" */
+    const val LOG = "https://andrewmacheret.com/projects/i5/log"
 }

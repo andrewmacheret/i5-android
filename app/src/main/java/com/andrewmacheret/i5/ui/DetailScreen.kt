@@ -88,6 +88,7 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -811,13 +812,18 @@ private fun openNotificationSettings(context: Context) {
 private fun DataStatus(s: Snapshot, loading: Boolean) {
     val dark = isSystemInDarkTheme()
     val d = Page.dataStatus(s, loading)
+    val uri = LocalUriHandler.current
     HorizontalDivider()
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
         val color = if (d.warn) LaneColors.warningText(dark) else MaterialTheme.colorScheme.onSurfaceVariant
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        // Opens the server's log: what it read from WSDOT, each time it changed
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.clickable(onClickLabel = "Open the log") { runCatching { uri.openUri(Sources.LOG) } }.padding(vertical = 4.dp),
+        ) {
             Icon(painterResource(if (d.warn) R.drawable.ic_warning else R.drawable.ic_check_circle), null, tint = color, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(6.dp))
-            Text(d.text, style = MaterialTheme.typography.bodySmall, color = color)
+            Text(d.text, style = MaterialTheme.typography.bodySmall, color = color, textDecoration = TextDecoration.Underline)
         }
         d.reading?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         d.live?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
